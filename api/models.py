@@ -6,7 +6,7 @@ class Patients(models.Model):
     weight = models.CharField(max_length=15)
     height = models.CharField(max_length=15)
     allergies = models.CharField(max_length=50)
-    contact = models.CharField(max_length=15)
+    contact = models.CharField(max_length=20)
     email = models.EmailField(max_length=500)
 
     def __str__(self):
@@ -15,7 +15,7 @@ class Patients(models.Model):
 class Doctors(models.Model):
     name = models.CharField(max_length=100)
     field_expertise = models.CharField(max_length=100)
-    contact = models.CharField(max_length=15)
+    contact = models.CharField(max_length=20)
     email = models.EmailField(max_length=50)
     office_number = models.IntegerField()
 

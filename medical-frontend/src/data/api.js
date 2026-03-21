@@ -7,6 +7,7 @@ async function request(path, options = {}) {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
+    console.error('API Error:', res.status, err);  // ← shows exact Django error
     throw new Error(JSON.stringify(err) || `HTTP ${res.status}`);
   }
   if (res.status === 204) return null;
